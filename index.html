@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="author" content="Hokonoken">
+<meta name="description" content="Hokonoken: reading notes on AI systems, the platforms under them and the law around them. Public code and public legal texts, read at a stated date, never run in production. Two six-part series so far.">
+<title>Hokonoken</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap">
+<style>
+:root{
+  --bg:#F3F5F8; --surface:#FFFFFF; --ink:#131A24; --muted:#5A6675; --line:#D5DBE3; --band:#E9EDF3;
+  --us:#C2410C; --cncf:#5B3FBF; --nv:#3F7D0B; --ms:#175CD3;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D1117; --surface:#151B24; --ink:#E6EBF2; --muted:#94A1B2; --line:#2A3340; --band:#1A222D;
+    --us:#FB923C; --cncf:#B39DFF; --nv:#86CB3C; --ms:#84ADFF;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D1117; --surface:#151B24; --ink:#E6EBF2; --muted:#94A1B2; --line:#2A3340; --band:#1A222D;
+  --us:#FB923C; --cncf:#B39DFF; --nv:#86CB3C; --ms:#84ADFF;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:15.5px;line-height:1.55;padding-inline:20px;padding-block:36px 64px}
+.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:34px}
+h1,h2{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;text-wrap:balance;margin:0}
+h1{font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1.06;letter-spacing:-.01em}
+h2{font-size:22px;font-weight:600}
+p{margin:0}
+header{display:flex;flex-direction:column;gap:12px}
+.kicker{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--us)}
+.lede{max-width:70ch;color:var(--muted)}
+.meta{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px}
+section{display:flex;flex-direction:column;gap:14px}
+.tblbox{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:14.5px}
+th{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--band)}
+td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.n{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--us);white-space:nowrap;padding-top:14px}
+td.t b{font-weight:600;display:block}
+td.t span{color:var(--muted);font-size:13.5px}
+td.r{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums;font-size:13.5px}
+td.l{white-space:nowrap}
+a.btn{display:inline-block;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.04em;color:var(--us);border:1px solid var(--us);border-radius:3px;padding:4px 10px;text-decoration:none}
+a.btn:hover,a.btn:focus-visible{background:var(--us);color:var(--surface);outline:none}
+.notice{font-size:13.5px;color:var(--muted);border:1px dashed var(--line);padding:12px 16px;max-width:80ch}
+.notice b{color:var(--ink);font-weight:600}
+footer{font-size:12.5px;color:var(--muted);max-width:80ch}
+@media (max-width:640px){body{font-size:15px}}
+.sn{max-width:76ch;margin:0 auto 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.04em;color:var(--muted)}
+.sn a{color:var(--us);text-decoration:none}
+.sn a:hover,.sn a:focus-visible{text-decoration:underline;outline:none}
+body{margin:0}
+
+/* larger type */
+body{font-size:17px}
+.lede{font-size:17.5px}
+.meta{font-size:14.5px}
+table{font-size:16px}
+th{font-size:12px}
+td.t span{font-size:15px}
+td.r{font-size:15px}
+a.btn{font-size:13px}
+.notice{font-size:15px}
+footer{font-size:14px}
+
+/* desktop scale: reads like a 130 % browser zoom, phones untouched */
+@media (min-width:641px){body{zoom:1.3}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Hokonoken · reading notes</div>
+    <h1>AI systems, the platforms under them, and the law around them</h1>
+    <p class="lede">Notes written by an engineer who reads public code and public legal texts and writes down what they say, with the version, the commit and the date. Nothing here was run in production; every article says so and ends with its sources. Two series so far, twelve articles, each meant to be read in order.</p>
+    <div class="meta"><span>Hokonoken</span><span>English</span><span>Independent work, views are the author's own</span><span>Not legal advice</span></div>
+  </header>
+
+  <section>
+    <h2>The series</h2>
+    <div class="tblbox"><table>
+      <thead><tr><th>Series</th><th>What it is</th><th>Length</th><th>Link</th></tr></thead>
+      <tbody>
+        <tr><td class="n">Series 1</td><td class="t"><b>Agent stack blueprint</b><span>An agent platform read layer by layer: the reference architecture of a platform vendor against the code, the same stack with no platform vendor, what the regulations ask of each layer, action governance with an open toolkit, what gets recorded, and how a model is rolled out blue/green without breaking any of it. September 2026.</span></td><td class="r">6 parts · 49 min</td><td class="l"><a class="btn" href="https://hokonoken.github.io/agent-stack-blueprint/">Open</a></td></tr>
+        <tr><td class="n">Series 2</td><td class="t"><b>Which AI for which job</b><span>A map of eight AI families sorted by two questions, who decides and who acts, with a five-level autonomy scale and the worst action each family can take. One family per part, three organisations and nine generic jobs on each, the platform layer that carries the risk, and the article of law that applies. September 2026.</span></td><td class="r">6 parts · 102 min</td><td class="l"><a class="btn" href="https://hokonoken.github.io/which-ai-for-which-job/">Open</a></td></tr>
+      </tbody>
+    </table></div>
+    <p class="notice"><b>Read, not run.</b> Every article is a reading of public documents and public code at a stated date. Treat each one as a map to test against your own systems, with the people who own them, and tell the project or the authority concerned when something does not match. The first series describes the platform; the second says when a job needs which part of it. Start with either.</p>
+  </section>
+
+  <section>
+    <h2>Who writes this</h2>
+    <p class="lede">Hokonoken is a pen name. The author works in the field and keeps this site separate from that work: no employer or client is named, products appear only as public code and documents read at a stated date, and nothing here represents the position of any organisation. Corrections are welcome as issues on the repository of the series concerned, under <a href="https://github.com/Hokonoken">github.com/Hokonoken</a>.</p>
+  </section>
+
+  <footer>Independent work, not affiliated with any regulator, court, standards body, foundation or vendor named. Product names belong to their owners. Views are the author's own and do not represent the position of their employer. Text and diagrams: <a href="LICENSE.md">CC BY 4.0</a>; quoted code and documents stay under their own licences.</footer>
+</div>
+</body>
+</html>
