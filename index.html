@@ -3,102 +3,842 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light dark">
+<meta name="color-scheme" content="dark">
 <meta name="author" content="Hokonoken">
 <meta name="description" content="Hokonoken: reading notes on AI systems, the platforms under them and the law around them. Public code and public legal texts, read at a stated date, never run in production. Two six-part series so far.">
 <title>Hokonoken</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
-:root{
-  --bg:#F3F5F8; --surface:#FFFFFF; --ink:#131A24; --muted:#5A6675; --line:#D5DBE3; --band:#E9EDF3;
-  --us:#C2410C; --cncf:#5B3FBF; --nv:#3F7D0B; --ms:#175CD3;
+/* ==========================================================================
+   HOKONOKEN // CONTEMPORARY CYBERPUNK EDITORIAL THEME
+   ========================================================================== */
+
+:root {
+  /* Palette Obsidienne & Néo-Tech */
+  --bg-obsidian: #090A0F;
+  --bg-panel: #11131C;
+  --bg-panel-hover: #161926;
+
+  /* Bordures & Lignes */
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-cyan: rgba(0, 240, 255, 0.35);
+  --border-violet: rgba(184, 41, 234, 0.35);
+
+  /* Accents Lumineux */
+  --accent-cyan: #00F0FF;
+  --accent-cyan-dim: rgba(0, 240, 255, 0.1);
+  --accent-violet: #B829EA;
+  --accent-violet-dim: rgba(184, 41, 234, 0.1);
+  --accent-amber: #FF9E00;
+  --accent-amber-dim: rgba(255, 158, 0, 0.08);
+
+  /* Typographie */
+  --text-primary: #F1F5F9;
+  --text-secondary: #94A3B8;
+  --text-muted: #64748B;
+
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Espacements */
+  --container-max: 960px;
+  --radius-sm: 4px;
+
+  color-scheme: dark;
 }
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0D1117; --surface:#151B24; --ink:#E6EBF2; --muted:#94A1B2; --line:#2A3340; --band:#1A222D;
-    --us:#FB923C; --cncf:#B39DFF; --nv:#86CB3C; --ms:#84ADFF;
+
+/* ==========================================================================
+   RESET & BASE
+   ========================================================================== */
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg-obsidian);
+  /* Grille technique ultra-subtile en arrière-plan */
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  padding-bottom: 4rem;
+}
+
+a {
+  color: var(--accent-cyan);
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+a:hover {
+  text-shadow: 0 0 8px rgba(0, 240, 255, 0.6);
+}
+
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+/* ==========================================================================
+   TOP HUD BAR
+   ========================================================================== */
+
+.hud-header {
+  border-bottom: 1px solid var(--border-subtle);
+  background: rgba(9, 10, 15, 0.85);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.hud-header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 52px;
+}
+
+.brand {
+  color: var(--text-primary);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.brand::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent-cyan);
+  box-shadow: 0 0 8px var(--accent-cyan);
+}
+
+.hud-status {
+  color: var(--text-muted);
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .hud-status {
+    display: block;
   }
 }
-:root[data-theme="dark"]{
-  --bg:#0D1117; --surface:#151B24; --ink:#E6EBF2; --muted:#94A1B2; --line:#2A3340; --band:#1A222D;
-  --us:#FB923C; --cncf:#B39DFF; --nv:#86CB3C; --ms:#84ADFF;
+
+.hud-nav {
+  display: flex;
+  gap: 1.25rem;
 }
-*{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:15.5px;line-height:1.55;padding-inline:20px;padding-block:36px 64px}
-.wrap{max-width:980px;margin:0 auto;display:flex;flex-direction:column;gap:34px}
-h1,h2{font-family:"IBM Plex Sans Condensed","IBM Plex Sans",sans-serif;text-wrap:balance;margin:0}
-h1{font-size:clamp(30px,5vw,46px);font-weight:700;line-height:1.06;letter-spacing:-.01em}
-h2{font-size:22px;font-weight:600}
-p{margin:0}
-header{display:flex;flex-direction:column;gap:12px}
-.kicker{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--us)}
-.lede{max-width:70ch;color:var(--muted)}
-.meta{font-size:13.5px;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 18px}
-section{display:flex;flex-direction:column;gap:14px}
-.tblbox{overflow-x:auto;border:1px solid var(--line);background:var(--surface)}
-table{border-collapse:collapse;width:100%;min-width:760px;font-size:14.5px}
-th{font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600;text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);background:var(--band)}
-td{padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top}
-tr:last-child td{border-bottom:0}
-td.n{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--us);white-space:nowrap;padding-top:14px}
-td.t b{font-weight:600;display:block}
-td.t span{color:var(--muted);font-size:13.5px}
-td.r{white-space:nowrap;color:var(--muted);font-variant-numeric:tabular-nums;font-size:13.5px}
-td.l{white-space:nowrap}
-a.btn{display:inline-block;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.04em;color:var(--us);border:1px solid var(--us);border-radius:3px;padding:4px 10px;text-decoration:none}
-a.btn:hover,a.btn:focus-visible{background:var(--us);color:var(--surface);outline:none}
-.notice{font-size:13.5px;color:var(--muted);border:1px dashed var(--line);padding:12px 16px;max-width:80ch}
-.notice b{color:var(--ink);font-weight:600}
-footer{font-size:12.5px;color:var(--muted);max-width:80ch}
-@media (max-width:640px){body{font-size:15px}}
-.sn{max-width:76ch;margin:0 auto 18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;letter-spacing:.04em;color:var(--muted)}
-.sn a{color:var(--us);text-decoration:none}
-.sn a:hover,.sn a:focus-visible{text-decoration:underline;outline:none}
-body{margin:0}
 
-/* larger type */
-body{font-size:17px}
-.lede{font-size:17.5px}
-.meta{font-size:14.5px}
-table{font-size:16px}
-th{font-size:12px}
-td.t span{font-size:15px}
-td.r{font-size:15px}
-a.btn{font-size:13px}
-.notice{font-size:15px}
-footer{font-size:14px}
+.hud-nav a {
+  color: var(--text-secondary);
+}
 
-/* desktop scale: reads like a 130 % browser zoom, phones untouched */
-@media (min-width:641px){body{zoom:1.3}}
+.hud-nav a:hover {
+  color: var(--accent-cyan);
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+
+.hero {
+  padding: 4.5rem 0 3.5rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.protocol-tag {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--accent-cyan);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 1.25rem;
+  display: inline-block;
+}
+
+/* Viseur d'angle autour du titre principal */
+.hero-title-wrapper {
+  position: relative;
+  padding: 0.5rem 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.hero-title-wrapper::before,
+.hero-title-wrapper::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-color: var(--accent-cyan);
+  border-style: solid;
+}
+
+.hero-title-wrapper::before {
+  top: 0;
+  left: 0;
+  border-width: 2px 0 0 2px;
+}
+
+.hero-title-wrapper::after {
+  bottom: 0;
+  right: 0;
+  border-width: 0 2px 2px 0;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.hero-lead {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  max-width: 68ch;
+  margin-bottom: 1.5rem;
+}
+
+.hero-meta {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* ==========================================================================
+   SECTION HEADERS
+   ========================================================================== */
+
+.section-label {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-secondary);
+  margin: 3rem 0 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.section-label::before {
+  content: "⊞";
+  color: var(--accent-cyan);
+  font-size: 1rem;
+}
+
+/* ==========================================================================
+   SERIES CARDS GRID (2 COLONNES)
+   ========================================================================== */
+
+.series-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+@media (min-width: 768px) {
+  .series-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.series-card {
+  background: var(--bg-panel);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.series-card:hover {
+  background: var(--bg-panel-hover);
+  border-color: var(--border-cyan);
+  box-shadow: 0 8px 30px rgba(0, 240, 255, 0.06);
+  transform: translateY(-2px);
+}
+
+/* Variante violette pour la Série 2 */
+.series-card.variant-violet:hover {
+  border-color: var(--border-violet);
+  box-shadow: 0 8px 30px rgba(184, 41, 234, 0.08);
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.25rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+}
+
+.series-id {
+  color: var(--text-muted);
+  letter-spacing: 0.06em;
+}
+
+.duration-badge {
+  background: var(--accent-cyan-dim);
+  color: var(--accent-cyan);
+  border: 1px solid var(--border-cyan);
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+.variant-violet .duration-badge {
+  background: var(--accent-violet-dim);
+  color: #D884F8;
+  border-color: var(--border-violet);
+}
+
+.series-card h2 {
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.series-card p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  margin-bottom: 1.75rem;
+}
+
+.card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+}
+
+.series-date {
+  color: var(--text-muted);
+}
+
+.btn-cyber {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--accent-cyan);
+  background: rgba(0, 240, 255, 0.05);
+  border: 1px solid var(--border-cyan);
+  padding: 0.45rem 0.9rem;
+  border-radius: 2px;
+  letter-spacing: 0.04em;
+}
+
+.btn-cyber:hover {
+  background: var(--accent-cyan);
+  color: var(--bg-obsidian);
+  text-shadow: none;
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.4);
+}
+
+.variant-violet .btn-cyber {
+  color: #D884F8;
+  background: rgba(184, 41, 234, 0.06);
+  border-color: var(--border-violet);
+}
+
+.variant-violet .btn-cyber:hover {
+  background: var(--accent-violet);
+  color: #FFFFFF;
+  box-shadow: 0 0 15px rgba(184, 41, 234, 0.4);
+}
+
+/* ==========================================================================
+   CALLOUT BOX ("READ, NOT RUN.")
+   ========================================================================== */
+
+.protocol-callout {
+  margin-top: 2rem;
+  background: var(--accent-amber-dim);
+  border: 1px solid rgba(255, 158, 0, 0.25);
+  border-left: 3px solid var(--accent-amber);
+  border-radius: var(--radius-sm);
+  padding: 1.25rem 1.5rem;
+}
+
+.protocol-callout-title {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent-amber);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.4rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.protocol-callout p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+/* ==========================================================================
+   AUTHOR & FOOTER
+   ========================================================================== */
+
+.about-section {
+  margin-top: 3.5rem;
+  padding-top: 2.5rem;
+  border-top: 1px solid var(--border-subtle);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .about-section {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+
+.about-block h3 {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.about-block p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.repo-links {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.site-footer {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   Ajouts au thème fourni : focus clavier visible, mouvement réduit
+   -------------------------------------------------------------------------- */
+
+a:focus-visible {
+  outline: 2px solid var(--accent-cyan);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a, .series-card { transition: none; }
+  .series-card:hover { transform: none; }
+}
+
+/* ==========================================================================
+   CARD SVG DIAGRAMS
+   ========================================================================== */
+
+.card-diagram {
+  margin: 0.5rem 0 1.5rem;
+  padding: 0.75rem;
+  background: rgba(9, 10, 15, 0.6);
+  border: 1px solid var(--border-subtle);
+  border-radius: 3px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card-diagram svg {
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Alignement sur la maquette : titre cadre au plus pres, barre du haut complete
+   -------------------------------------------------------------------------- */
+
+.protocol-tag { display: block; }
+.hero-title-wrapper { display: block; font-size: clamp(2rem, 4vw, 2.75rem); }
+.hero-title-wrapper h1 { text-wrap: balance; }
+.hero-title-wrapper h1 { font-size: 1em; }
+.hud-nav a, .hud-status { white-space: nowrap; }
+@media (max-width: 1099px) { .hud-status { display: none; } }
+@media (max-width: 559px) { .hud-nav a:not(:last-child) { display: none; } }
+.card-footer { justify-content: flex-end; }
+
+/* ==========================================================================
+   CONTEMPORARY CYBERPUNK MICRO-ANIMATIONS (100% CSS)
+   ========================================================================== */
+
+/* 1. Pulsation télémétrique du témoin HUD */
+@keyframes pulse-telemetry {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 8px var(--accent-cyan);
+  }
+  50% {
+    opacity: 0.35;
+    box-shadow: 0 0 2px var(--accent-cyan);
+  }
+}
+
+.brand::before {
+  animation: pulse-telemetry 3s infinite ease-in-out;
+}
+
+/* 2. Mise au point optique des viseurs d'angle du Hero */
+@keyframes lock-on-top {
+  from {
+    opacity: 0;
+    transform: translate(-8px, -8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes lock-on-bottom {
+  from {
+    opacity: 0;
+    transform: translate(8px, 8px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+}
+
+.hero-title-wrapper::before {
+  animation: lock-on-top 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-title-wrapper::after {
+  animation: lock-on-bottom 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* 3. Animation des schémas SVG au survol de la carte */
+.card-diagram svg polygon,
+.card-diagram svg rect,
+.card-diagram svg circle,
+.card-diagram svg path {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), stroke-opacity 0.3s ease;
+}
+
+/* Série 1 : séparation légère des couches isométriques au survol */
+.series-card:hover .card-diagram svg polygon:nth-of-type(3) {
+  transform: translateY(-4px); /* Couche supérieure monte */
+}
+
+.series-card:hover .card-diagram svg polygon:nth-of-type(1) {
+  transform: translateY(3px);  /* Couche inférieure descend */
+}
+
+/* Série 2 : flux de signal actif sur les lignes pointillées
+   (la grille de fond, premier path du schéma, est exclue) */
+@keyframes signal-flow {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+.series-card.variant-violet:hover .card-diagram svg path[stroke-dasharray]:not(:first-of-type) {
+  animation: signal-flow 1.2s linear infinite;
+}
+
+/* 4. Reflet mécanique (Sweep) sur les boutons d'action */
+.btn-cyber {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-cyber::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.25),
+    transparent
+  );
+  transform: skewX(-25deg);
+  transition: left 0.45s ease;
+}
+
+.btn-cyber:hover::after {
+  left: 140%;
+}
+
+/* 5. Respect automatique des préférences d'accessibilité (mouvement réduit) */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   LECTURE EN COURS : animations liees au propos du site
+   (la pile se lit couche par couche ; une demande est routee vers une famille)
+   ========================================================================== */
+
+/* ---- schemas de carte detailles ---- */
+.card-diagram { padding: 0.5rem; }
+.card-diagram svg { max-width: 100%; }
+.card-diagram text { font-family: var(--font-mono); font-size: 8px; letter-spacing: 0.07em; fill: #CBD5E1; }
+.card-diagram text.call { fill: #94A3B8; }
+.card-diagram text.sub  { fill: #94A3B8; font-size: 7.5px; letter-spacing: 0.03em; }
+.card-diagram text.cap  { fill: #64748B; font-size: 7.5px; letter-spacing: 0.12em; }
+.card-diagram .frame { stroke: #64748B; stroke-opacity: 0.6; }
+.card-diagram .mark, .card-diagram .dim { stroke: #64748B; stroke-opacity: 0.55; stroke-width: 0.8; }
+.card-diagram .lead { stroke: #64748B; stroke-width: 0.8; }
+.card-diagram .pin  { fill: var(--accent-cyan); }
+.card-diagram .axis { stroke: var(--accent-cyan); stroke-opacity: 0.7; stroke-dasharray: 3 3; }
+.card-diagram .pins { stroke: var(--accent-cyan); stroke-linecap: round; }
+
+/* Serie 1 : trois dalles isometriques */
+.slab .face { fill: #0B2530; stroke: var(--accent-cyan); stroke-width: 1.4; }
+.slab .side { fill: #071A22; stroke: var(--accent-cyan); stroke-opacity: 0.6; stroke-width: 1; }
+.slab.s2 .face { fill: #0A1E27; stroke-opacity: 0.8; }
+.slab.s1 .face { fill: #12151D; stroke: #64748B; }
+.slab.s1 .side { fill: #0D0F15; stroke: #64748B; }
+.slab.s3 { filter: drop-shadow(0 0 5px rgba(0, 240, 255, 0.45)); }
+.slab { transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+.series-card:hover .slab.s3 { transform: translateY(-7px); }
+.series-card:hover .slab.s1 { transform: translateY(6px); }
+
+/* les dalles s'allument l'une apres l'autre, de haut en bas */
+@keyframes read-layer { 7%, 14% { fill: #12697A; stroke: #B6FBFF; } }
+.slab .face { animation: read-layer 5.4s ease-in-out infinite; }
+.slab.s3 .face { animation-delay: 0s; }
+.slab.s2 .face { animation-delay: 1.2s; }
+.slab.s1 .face { animation-delay: 2.4s; }
+@keyframes read-axis { to { stroke-dashoffset: -12; } }
+.card-diagram .axis { animation: read-axis 1.6s linear infinite; }
+
+/* Serie 2 : une demande, deux questions, trois regimes */
+.source rect   { fill: rgba(184, 41, 234, 0.14); stroke: var(--accent-violet); stroke-width: 1.5; }
+.source circle { stroke: #D884F8; stroke-width: 1.2; }
+.source .core  { fill: #D884F8; stroke: none; }
+.source { filter: drop-shadow(0 0 5px rgba(184, 41, 234, 0.5)); }
+.node circle { fill: var(--bg-obsidian); stroke: #CBD5E1; stroke-width: 1.4; }
+.trunk { stroke: #D884F8; stroke-width: 1.6; stroke-dasharray: 4 3; animation: read-axis 1.1s linear infinite; }
+.route { stroke-width: 1.6; stroke-linecap: round; }
+.route.r1 { stroke: var(--accent-violet); } .route.r2 { stroke: var(--accent-cyan); } .route.r3 { stroke: #64748B; }
+.target rect { stroke-width: 1.3; }
+.target.t1 rect { fill: rgba(184, 41, 234, 0.16); stroke: #D884F8; }
+.target.t2 rect { fill: rgba(0, 240, 255, 0.10); stroke: var(--accent-cyan); }
+.target.t3 rect { fill: rgba(255, 255, 255, 0.04); stroke: #64748B; }
+
+/* chaque route s'allume a son tour, avec le regime qu'elle atteint */
+@keyframes route-on { 0%, 32%, 100% { stroke-opacity: 0.3; stroke-width: 1.4; } 8%, 22% { stroke-opacity: 1; stroke-width: 2.6; } }
+@keyframes target-violet { 8%, 22% { fill: rgba(184, 41, 234, 0.55); } }
+@keyframes target-cyan   { 8%, 22% { fill: rgba(0, 240, 255, 0.36); } }
+@keyframes target-grey   { 8%, 22% { fill: rgba(255, 255, 255, 0.22); stroke: #CBD5E1; } }
+.route { animation: route-on 6s ease-in-out infinite; }
+.target.t1 rect { animation: target-violet 6s ease-in-out infinite; }
+.target.t2 rect { animation: target-cyan 6s ease-in-out infinite; }
+.target.t3 rect { animation: target-grey 6s ease-in-out infinite; }
+.route.r1, .target.t1 rect { animation-delay: 0s; }
+.route.r2, .target.t2 rect { animation-delay: -4s; }
+.route.r3, .target.t3 rect { animation-delay: -2s; }
+
+/* "Read, not run." : un curseur de terminal qui attend, et rien ne s'execute */
+@keyframes caret-wait { 0%, 55% { opacity: 1; } 56%, 100% { opacity: 0; } }
+.protocol-callout-title::after {
+  content: "";
+  width: 0.55em;
+  height: 1.05em;
+  background: var(--accent-amber);
+  animation: caret-wait 1.15s steps(1, end) infinite;
+}
+.protocol-callout-title { gap: 0.35rem; }
+
+/* viseurs du titre : ils arrivent de plus loin, assez lentement pour etre vus */
+@keyframes lock-on-top    { from { opacity: 0; transform: translate(-26px, -26px); } to { opacity: 1; transform: translate(0, 0); } }
+@keyframes lock-on-bottom { from { opacity: 0; transform: translate(26px, 26px); }  to { opacity: 1; transform: translate(0, 0); } }
+.hero-title-wrapper::before { animation: lock-on-top 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+.hero-title-wrapper::after  { animation: lock-on-bottom 1.1s cubic-bezier(0.16, 1, 0.3, 1) 0.15s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .card-diagram *, .protocol-callout-title::after { animation: none !important; }
+}
+
+/* les deux schemas restent a la meme hauteur, quelle que soit la longueur du texte */
+.series-card > div:first-child { display: flex; flex-direction: column; flex: 1; }
+.card-body { display: flex; flex-direction: column; flex: 1; }
+.card-text { flex: 1; }
+
+/* echelle de lecture sur ordinateur, comme dans les articles (130 %) ; telephones inchanges */
+@media (min-width: 700px)  { body { zoom: 1.15; } }
+@media (min-width: 1100px) { body { zoom: 1.3; } }
+
+/* le titre remplit la largeur du cadre : sa taille suit la largeur du conteneur */
+.hero-title-wrapper { container-type: inline-size; }
+.hero-title-wrapper h1 { font-size: max(2rem, 6.55cqi); line-height: 1.1; text-wrap: balance; }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <div class="kicker">Hokonoken · reading notes</div>
-    <h1>AI systems, the platforms under them, and the law around them</h1>
-    <p class="lede">Notes written by an engineer who reads public code and public legal texts and writes down what they say, with the version, the commit and the date. Nothing here was run in production; every article says so and ends with its sources. Two series so far, twelve articles, each meant to be read in order.</p>
-    <div class="meta"><span>Hokonoken</span><span>English</span><span>Independent work, views are the author's own</span><span>Not legal advice</span></div>
-  </header>
+<header class="hud-header">
+  <div class="container">
+    <span class="brand">Hokonoken</span>
+    <span class="hud-status">Not legal advice</span>
+    <nav class="hud-nav"><a href="#series">The series</a><a href="#about">Who writes this</a><a href="https://github.com/Hokonoken">github.com/Hokonoken</a></nav>
+  </div>
+</header>
 
-  <section>
-    <h2>The series</h2>
-    <div class="tblbox"><table>
-      <thead><tr><th>Series</th><th>What it is</th><th>Length</th><th>Link</th></tr></thead>
-      <tbody>
-        <tr><td class="n">Series 1</td><td class="t"><b>Agent stack blueprint</b><span>An agent platform read layer by layer: the reference architecture of a platform vendor against the code, the same stack with no platform vendor, what the regulations ask of each layer, action governance with an open toolkit, what gets recorded, and how a model is rolled out blue/green without breaking any of it. September 2026.</span></td><td class="r">6 parts · 49 min</td><td class="l"><a class="btn" href="https://hokonoken.github.io/agent-stack-blueprint/">Open</a></td></tr>
-        <tr><td class="n">Series 2</td><td class="t"><b>Which AI for which job</b><span>A map of eight AI families sorted by two questions, who decides and who acts, with a five-level autonomy scale and the worst action each family can take. One family per part, three organisations and nine generic jobs on each, the platform layer that carries the risk, and the article of law that applies. September 2026.</span></td><td class="r">6 parts · 102 min</td><td class="l"><a class="btn" href="https://hokonoken.github.io/which-ai-for-which-job/">Open</a></td></tr>
-      </tbody>
-    </table></div>
-    <p class="notice"><b>Read, not run.</b> Every article is a reading of public documents and public code at a stated date. Treat each one as a map to test against your own systems, with the people who own them, and tell the project or the authority concerned when something does not match. The first series describes the platform; the second says when a job needs which part of it. Start with either.</p>
+<main class="container">
+  <section class="hero">
+    <span class="protocol-tag">Hokonoken · reading notes</span>
+    <div class="hero-title-wrapper">
+      <h1>AI systems, the platforms under them, and the law around them</h1>
+    </div>
+    <p class="hero-lead">Notes written by an engineer who reads public code and public legal texts and writes down what they say, with the version, the commit and the date. Nothing here was run in production; every article says so and ends with its sources. Two series so far, twelve articles, each meant to be read in order.</p>
+    <div class="hero-meta"><span>Hokonoken</span><span>English</span><span>Independent work, views are the author's own</span><span>Not legal advice</span></div>
   </section>
 
   <section>
-    <h2>Who writes this</h2>
-    <p class="lede">Hokonoken is a pen name. The author works in the field and keeps this site separate from that work: no employer or client is named, products appear only as public code and documents read at a stated date, and nothing here represents the position of any organisation. Corrections are welcome as issues on the repository of the series concerned, under <a href="https://github.com/Hokonoken">github.com/Hokonoken</a>.</p>
+    <h2 class="section-label" id="series">The series</h2>
+    <div class="series-grid">
+      <article class="series-card">
+        <div>
+          <div class="card-top"><span class="series-id">Series 1</span><span class="duration-badge">6 parts · 49 min</span></div>
+          <div class="card-body">
+            <div class="card-text">
+          <h2>Agent stack blueprint</h2>
+          <p>An agent platform read layer by layer: the reference architecture of a platform vendor against the code, the same stack with no platform vendor, what the regulations ask of each layer, action governance with an open toolkit, what gets recorded, and how a model is rolled out blue/green without breaking any of it. September 2026.</p>
+            </div>
+          <div class="card-diagram">
+            <svg viewBox="0 0 440 284" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path class="frame" d="M14 26V14H26M414 14H426V26M426 258V270H414M26 270H14V258"/>
+              <path class="mark" d="M35 36H45M40 31V41"/><path class="mark" d="M399 36H409M404 31V41"/><path class="mark" d="M35 250H45M40 245V255"/><path class="mark" d="M399 250H409M404 245V255"/>
+              <path class="dim" d="M34 70V202M30 76L34 70L38 76M30 196L34 202L38 196M30 76H38M30 96H38M30 116H38M30 136H38M30 156H38M30 176H38M30 196H38"/>
+              <line class="axis" x1="180" y1="16" x2="180" y2="262"/>
+              <g class="slab s1">
+                <path class="side" d="M68,196 L180,238 L180,247 L68,205 Z"/>
+                <path class="side" d="M180,238 L292,196 L292,205 L180,247 Z"/>
+                <path class="face" d="M180,154 L292,196 L180,238 L68,196 Z"/>
+                <text x="180" y="199" text-anchor="middle">PLATFORM · HARDWARE</text>
+                <path class="lead" d="M250 212 L300 192 H318"/><circle class="pin" cx="250" cy="212" r="2.2"/><text class="call" x="324" y="195">BLUE/GREEN ROLLOUT</text>
+              </g>
+              <g class="slab s2">
+                <path class="side" d="M68,136 L180,178 L180,187 L68,145 Z"/>
+                <path class="side" d="M180,178 L292,136 L292,145 L180,187 Z"/>
+                <path class="face" d="M180,94 L292,136 L180,178 L68,136 Z"/>
+                <text x="180" y="139" text-anchor="middle">TWO EXITS · TOOLS, INFERENCE</text>
+                <path class="lead" d="M262 147 H318"/><circle class="pin" cx="262" cy="147" r="2.2"/><text class="call" x="324" y="150">FOUR RECORDS</text>
+              </g>
+              <g class="slab s3">
+                <path class="side" d="M68,76 L180,118 L180,127 L68,85 Z"/>
+                <path class="side" d="M180,118 L292,76 L292,85 L180,127 Z"/>
+                <path class="face" d="M180,34 L292,76 L180,118 L68,76 Z"/>
+                <text x="180" y="79" text-anchor="middle">AGENTS · TWO PATTERNS</text>
+                <path class="lead" d="M250 92 L300 108 H318"/><circle class="pin" cx="250" cy="92" r="2.2"/><text class="call" x="324" y="111">POLICY PER ACTION</text>
+              </g>
+              <path class="pins" d="M172 30V18M180 26V10M188 30V20"/>
+              <text class="cap" x="220" y="278" text-anchor="middle">READ LAYER BY LAYER</text>
+            </svg>
+          </div>
+          </div>
+        </div>
+        <div class="card-footer"><a class="btn-cyber" href="https://hokonoken.github.io/agent-stack-blueprint/">Open</a></div>
+      </article>
+      <article class="series-card variant-violet">
+        <div>
+          <div class="card-top"><span class="series-id">Series 2</span><span class="duration-badge">6 parts · 102 min</span></div>
+          <div class="card-body">
+            <div class="card-text">
+          <h2>Which AI for which job</h2>
+          <p>A map of eight AI families sorted by two questions, who decides and who acts, with a five-level autonomy scale and the worst action each family can take. One family per part, three organisations and nine generic jobs on each, the platform layer that carries the risk, and the article of law that applies. September 2026.</p>
+            </div>
+          <div class="card-diagram">
+            <svg viewBox="0 0 440 284" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path class="frame" d="M14 26V14H26M414 14H426V26M426 258V270H414M26 270H14V258"/>
+              <path class="mark" d="M35 36H45M40 31V41"/><path class="mark" d="M399 36H409M404 31V41"/><path class="mark" d="M35 250H45M40 245V255"/><path class="mark" d="M399 250H409M404 245V255"/>
+              <path class="dim" d="M262 44H412M262 40V48M412 40V48"/>
+              <text class="call" x="337" y="36" text-anchor="middle">AUTONOMY SCALE · FIVE LEVELS</text>
+              <g class="source"><rect x="26" y="118" width="46" height="46" rx="4"/><circle cx="49" cy="141" r="10"/><circle class="core" cx="49" cy="141" r="4"/><text class="call" x="49" y="180" text-anchor="middle">A JOB</text></g>
+              <path class="trunk" d="M72 141H174"/>
+              <path class="route r1" d="M186 141C214 141 214 68 242 68H258"/>
+              <path class="route r2" d="M186 141H258"/>
+              <path class="route r3" d="M186 141C214 141 214 214 242 214H258"/>
+              <g class="node"><circle cx="118" cy="141" r="5"/><text class="call" x="118" y="128" text-anchor="middle">WHO DECIDES</text></g>
+              <g class="node"><circle cx="180" cy="141" r="5"/><text class="call" x="180" y="161" text-anchor="middle">WHO ACTS</text></g>
+              <g class="target t1"><rect x="262" y="51" width="150" height="34" rx="3"/><text x="272" y="66">PURSUING A GOAL</text><text class="sub" x="272" y="78">several agents</text></g>
+              <g class="target t2"><rect x="262" y="124" width="150" height="34" rx="3"/><text x="272" y="139">ACTING IN A PERIMETER</text><text class="sub" x="272" y="151">the agent with its tools</text></g>
+              <g class="target t3"><rect x="262" y="197" width="150" height="34" rx="3"/><text x="272" y="212">GENERATING, ANSWERING</text><text class="sub" x="272" y="224">the person reads</text></g>
+              <text class="cap" x="220" y="278" text-anchor="middle">EIGHT FAMILIES · TWO QUESTIONS</text>
+            </svg>
+          </div>
+          </div>
+        </div>
+        <div class="card-footer"><a class="btn-cyber" href="https://hokonoken.github.io/which-ai-for-which-job/">Open</a></div>
+      </article>
+    </div>
+    <div class="protocol-callout">
+      <div class="protocol-callout-title">Read, not run.</div>
+      <p>Every article is a reading of public documents and public code at a stated date. Treat each one as a map to test against your own systems, with the people who own them, and tell the project or the authority concerned when something does not match. The first series describes the platform; the second says when a job needs which part of it. Start with either.</p>
+    </div>
   </section>
 
-  <footer>Independent work, not affiliated with any regulator, court, standards body, foundation or vendor named. Product names belong to their owners. Views are the author's own and do not represent the position of their employer. Text and diagrams: <a href="LICENSE.md">CC BY 4.0</a>; quoted code and documents stay under their own licences.</footer>
-</div>
+  <section class="about-section" id="about">
+    <div class="about-block">
+      <h3>Who writes this</h3>
+      <p>Hokonoken is a pen name. The author works in the field and keeps this site separate from that work: no employer or client is named, products appear only as public code and documents read at a stated date, and nothing here represents the position of any organisation. Corrections are welcome as issues on the repository of the series concerned, under <a href="https://github.com/Hokonoken">github.com/Hokonoken</a>.</p>
+    </div>
+    <div class="about-block">
+      <div class="repo-links"><a href="https://hokonoken.github.io/agent-stack-blueprint/">Agent stack blueprint</a><a href="https://hokonoken.github.io/which-ai-for-which-job/">Which AI for which job</a><a href="https://github.com/Hokonoken">github.com/Hokonoken</a></div>
+    </div>
+  </section>
+
+  <footer class="site-footer"><p>Independent work, not affiliated with any regulator, court, standards body, foundation or vendor named. Product names belong to their owners. Views are the author's own and do not represent the position of their employer. Text and diagrams: <a href="LICENSE.md">CC BY 4.0</a>; quoted code and documents stay under their own licences.</p></footer>
+</main>
 </body>
 </html>
