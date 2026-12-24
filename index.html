@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <meta name="author" content="Hokonoken">
-<meta name="description" content="Hokonoken: reading notes on AI systems, the platforms under them and the law around them. Public code and public legal texts, read at a stated date, never run in production. Two six-part series so far.">
+<meta name="description" content="Hokonoken: one main quest, reading notes on AI systems, the platforms under them and the law around them; and one side quest, a fan-made journal of a video game story.">
 <title>Hokonoken</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Marck+Script&display=swap">
 <style>
 /* ==========================================================================
    HOKONOKEN // CONTEMPORARY CYBERPUNK EDITORIAL THEME
@@ -723,122 +723,259 @@ a:focus-visible {
 /* le titre remplit la largeur du cadre : sa taille suit la largeur du conteneur */
 .hero-title-wrapper { container-type: inline-size; }
 .hero-title-wrapper h1 { font-size: max(2rem, 6.55cqi); line-height: 1.1; text-wrap: balance; }
+
+/* ==========================================================================
+   TWO QUESTS : the home page is two doors, each in the colours of where it leads
+   ========================================================================== */
+
+/* neutral ground between the two worlds: no grid, no accent of its own */
+body.hub {
+  background-color: #0B0C10;
+  background-image:
+    radial-gradient(ellipse 60% 520px at 8% 240px, rgba(0, 240, 255, 0.13), transparent 70%),
+    radial-gradient(ellipse 60% 560px at 96% 420px, rgba(217, 164, 65, 0.16), transparent 70%),
+    radial-gradient(ellipse 70% 600px at 50% 100%, rgba(120, 90, 200, 0.07), transparent 70%);
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+}
+body.hub .hero { padding: 3.25rem 0 2.75rem; }
+body.hub .hero-lead { font-size: 1.15rem; color: #B6C2D2; }
+body.hub .hero h1 .mq { color: var(--accent-cyan); text-shadow: 0 0 22px rgba(0, 240, 255, 0.35); }
+body.hub .hero h1 .sq { font-family: 'Marck Script', 'Segoe Script', cursive; font-weight: 400; font-size: 1.22em; letter-spacing: 0; color: #E9BE62; text-shadow: 0 0 22px rgba(233, 190, 98, 0.3); }
+body.hub .section-label { color: var(--text-primary); font-size: 0.85rem; }
+.series-card.quest { transition: transform 0.25s ease, border-color 0.2s ease, box-shadow 0.25s ease; }
+.series-card.quest:hover { transform: translateY(-5px); }
+.series-card.door-main { box-shadow: 0 0 0 1px rgba(0, 240, 255, 0.05), 0 14px 40px rgba(0, 240, 255, 0.07); }
+.series-card.door-main:hover { box-shadow: 0 0 0 1px rgba(0, 240, 255, 0.2), 0 18px 50px rgba(0, 240, 255, 0.14); }
+.quest h2 { font-size: 1.45rem; }
+.quest .btn-cyber { font-size: 0.82rem; padding: 0.6rem 1.1rem; }
+
+/* the quest sheet : objective, progress, reward */
+.qsheet { margin: -0.6rem 0 1.5rem; border-top: 1px dashed rgba(255, 255, 255, 0.14); }
+.qsheet div { display: grid; grid-template-columns: 6.2rem 1fr; gap: 0.75rem; padding: 0.5rem 0; border-bottom: 1px dashed rgba(255, 255, 255, 0.14); }
+.qsheet dt { font-family: var(--font-mono); font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-cyan); padding-top: 0.2rem; }
+.qsheet dd { font-size: 0.9rem; color: var(--text-primary); }
+.quest .fine { margin: -0.6rem 0 1.25rem; }
+.door-side .qsheet, .door-side .qsheet div { border-color: rgba(90, 60, 20, 0.35); }
+.door-side .qsheet dt { color: #8C2A1E; }
+.door-side .qsheet dd { color: #2A1B0F; }
+.qdot { display: inline-block; width: 7px; height: 7px; margin-right: 0.55rem; border-radius: 50%; background: var(--accent-cyan); box-shadow: 0 0 8px var(--accent-cyan); animation: pulse-telemetry 2.4s infinite ease-in-out; vertical-align: 1px; }
+.door-side .qdot { background: #9B2D20; box-shadow: 0 0 6px rgba(155, 45, 32, 0.6); animation-delay: -1.2s; }
+@keyframes q-twinkle { 0%, 100% { opacity: 0.15; transform: scale(0.7); } 50% { opacity: 1; transform: scale(1.15); } }
+.q-tw { fill: #B8862B; transform-box: fill-box; transform-origin: center; animation: q-twinkle 3.2s ease-in-out infinite; }
+.q-tw.t2 { animation-delay: -1.1s; } .q-tw.t3 { animation-delay: -2.2s; }
+body.hub .brand::before { background: linear-gradient(90deg, var(--accent-cyan) 0 50%, #D9A441 50% 100%); box-shadow: none; animation: none; }
+body.hub .protocol-tag { color: var(--text-secondary); }
+body.hub .section-label::before { color: var(--text-secondary); }
+body.hub .hero-title-wrapper::before { border-color: var(--accent-cyan); }
+body.hub .hero-title-wrapper::after { border-color: #D9A441; }
+body.hub .hud-nav a:hover { color: #FFFFFF; }
+body.hub .about-section a, body.hub .site-footer a { color: #CBD5E1; text-decoration: underline; text-underline-offset: 3px; }
+body.hub .about-section a:hover, body.hub .site-footer a:hover { color: #FFFFFF; text-shadow: none; }
+
+.quest .series-id { color: var(--accent-cyan); letter-spacing: 0.1em; text-transform: uppercase; }
+.quest .fine { font-family: var(--font-mono); font-size: 0.7rem; color: var(--text-muted); margin: -0.9rem 0 1.5rem; }
+
+/* ---- main quest : the technical grid lives inside its door ---- */
+.door-main {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 40px 40px;
+  border-color: rgba(0, 240, 255, 0.22);
+}
+.q-src rect { fill: rgba(0, 240, 255, 0.07); stroke: var(--accent-cyan); stroke-opacity: 0.8; stroke-width: 1.3; }
+.q-way { stroke: var(--accent-cyan); stroke-width: 1.6; stroke-dasharray: 4 3; animation: read-axis 1.1s linear infinite; }
+.q-out rect { fill: #0B2530; stroke: var(--accent-cyan); stroke-width: 1.5; }
+.q-out { filter: drop-shadow(0 0 5px rgba(0, 240, 255, 0.45)); }
+
+/* ---- side quest : parchment in a stitched leather binding ---- */
+.series-card.door-side,
+.series-card.door-side:hover {
+  background:
+    radial-gradient(ellipse 34% 20% at 86% 12%, rgba(150, 105, 45, 0.16), transparent 70%),
+    radial-gradient(ellipse 30% 16% at 10% 92%, rgba(150, 105, 45, 0.18), transparent 70%),
+    radial-gradient(ellipse at 50% 38%, #EFE2C2 0%, #E4D3AC 58%, #CFB886 100%);
+}
+.series-card.door-side {
+  border: 7px solid #38230F;
+  outline: 1px dashed rgba(214, 173, 96, 0.85);
+  outline-offset: -5px;
+  border-radius: 6px;
+  padding: calc(1.75rem - 6px);
+}
+.series-card.door-side { box-shadow: 0 14px 40px rgba(217, 164, 65, 0.1); }
+.series-card.door-side:hover { border-color: #4A2F16; box-shadow: 0 18px 50px rgba(217, 164, 65, 0.22); }
+.door-side .series-id { color: #7A5417; font-weight: 600; }
+.door-side .duration-badge { background: rgba(155, 45, 32, 0.08); color: #8C2A1E; border-color: rgba(155, 45, 32, 0.4); }
+.door-side h2 { font-family: 'Marck Script', 'Segoe Script', cursive; font-weight: 400; font-size: 1.95rem; line-height: 1.12; color: #2A1B0F; margin-bottom: 0.6rem; }
+.door-side p { color: #4E3B27; }
+.door-side .fine { color: #6F5838; }
+.door-side .card-footer { border-top-color: rgba(90, 60, 20, 0.28); }
+.door-side .btn-cyber { color: #F3DDA6; background: #3A2415; border-color: #6B4A22; }
+.door-side .btn-cyber:hover { background: #5A3A1C; color: #FFF3CF; box-shadow: 0 0 12px rgba(214, 173, 96, 0.4); }
+.door-side a:focus-visible { outline-color: #8C2A1E; }
+
+/* the journal itself, a thick book standing on the parchment */
+.door-side .card-diagram { background: none; border: 0; padding: 1rem 0 1.6rem; perspective: 1100px; filter: drop-shadow(0 26px 16px rgba(40, 22, 8, 0.42)) drop-shadow(0 5px 5px rgba(40, 22, 8, 0.35)); }
+.q-shotw {
+  --t: 30px; --b: 4px; --zf: calc(var(--t) / 2 + var(--b));
+  position: relative; display: block; width: min(54%, 195px); margin: 0 auto; left: -8px;
+  transform-style: preserve-3d;
+  transform: rotateY(-31deg) rotateX(13deg) rotateZ(-2deg);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.series-card:hover .q-shotw { transform: rotateY(-14deg) rotateX(6deg) rotateZ(0deg) translateY(-6px); }
+.q-shot { position: relative; display: block; width: 100%; height: auto; border-radius: 7px; transform: translateZ(var(--zf)); }
+/* two boards with a thickness of their own : the front one carries the picture, the back one shows behind the pages,
+   and the metal corners wrap round the edges of both */
+.q-back {
+  position: absolute; inset: 0; border-radius: 7px; transform: translateZ(calc(var(--t) / -2));
+  background:
+    radial-gradient(circle at 100% 0, #8E7446 0 6%, #795D34 6% 11%, transparent 11.5%),
+    radial-gradient(circle at 100% 100%, #86693A 0 6%, #6E5630 6% 11%, transparent 11.5%),
+    radial-gradient(circle at 0 100%, #6E5630 0 11%, transparent 11.5%),
+    #3E2712;
+}
+.q-e, .q-f { position: absolute; }
+.q-e {
+  left: calc(100% - 1px); top: 0.4%; bottom: 0.4%; width: var(--b); transform-origin: left center;
+  /* aged brass, sampled from the corners of the front cover */
+  background: linear-gradient(180deg, #A28E61 0, #795D34 4%, #5E4722 8.6%, #3A2411 8.7%, #54361B 50%, #3A2411 91.3%, #5E4722 91.4%, #795D34 96%, #8E7446 100%);
+}
+.q-f {
+  top: calc(100% - 1px); left: 0.6%; right: 0.6%; height: var(--b); transform-origin: center top;
+  background: linear-gradient(0deg, rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.2)), linear-gradient(90deg, #8E7446 0, #6E5630 13%, #33200E 13.1%, #4A2F17 50%, #33200E 86.9%, #6E5630 87%, #8E7446 100%);
+}
+.q-e1 { transform: translateZ(var(--zf)) rotateY(90deg); }
+.q-e2 { transform: translateZ(calc(var(--t) / -2)) rotateY(90deg); }
+.q-f1 { transform: translateZ(var(--zf)) rotateX(-90deg); }
+.q-f2 { transform: translateZ(calc(var(--t) / -2)) rotateX(-90deg); }
+/* the block of pages : fore-edge on the right, foot underneath */
+.q-shotw::before, .q-shotw::after { content: ""; position: absolute; }
+.q-shotw::before {
+  top: 1.6%; bottom: 1.6%; left: calc(100% - 3px); width: var(--t);
+  transform-origin: left center; transform: translateZ(calc(var(--t) / 2)) rotateY(90deg);
+  background: linear-gradient(180deg, rgba(60, 35, 12, 0.35), transparent 6%, transparent 94%, rgba(60, 35, 12, 0.45)), repeating-linear-gradient(90deg, #F3E8CC 0 1px, #CDB98C 1px 2.2px);
+  box-shadow: inset 2px 0 3px rgba(60, 35, 12, 0.55), inset -2px 0 3px rgba(60, 35, 12, 0.5);
+}
+.q-shotw::after {
+  left: 3%; right: 3px; top: calc(100% - 3px); height: var(--t);
+  transform-origin: center top; transform: translateZ(calc(var(--t) / 2)) rotateX(-90deg);
+  background: linear-gradient(90deg, rgba(60, 35, 12, 0.5), transparent 8%, transparent 96%, rgba(60, 35, 12, 0.4)), linear-gradient(0deg, rgba(40, 22, 8, 0.38), rgba(40, 22, 8, 0.38)), repeating-linear-gradient(180deg, #D2C199 0 1px, #9C875C 1px 2.2px);
+  box-shadow: inset 0 2px 3px rgba(60, 35, 12, 0.6), inset 0 -2px 3px rgba(60, 35, 12, 0.5);
+}
+/* the strap goes on round the fore-edge, so it really holds the book shut */
+.q-band {
+  position: absolute; top: 51.35%; height: 9.02%; left: calc(100% + 1px); width: calc(var(--t) + var(--b) * 2 + 2px);
+  transform-origin: left center; transform: translateZ(calc(var(--zf) + 1px)) rotateY(90deg);
+  background: linear-gradient(180deg, rgba(255, 224, 176, 0.22), rgba(255, 224, 176, 0.04) 24%, transparent 55%, rgba(0, 0, 0, 0.5)), linear-gradient(90deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.32)), #6B4526;
+  box-shadow: 0 2px 3px rgba(30, 16, 6, 0.6), 0 -1px 2px rgba(30, 16, 6, 0.35);
+  border-radius: 0 1px 1px 0;
+}
+.q-band::before { content: ""; position: absolute; inset: 13% 0; border-block: 1px dashed rgba(214, 173, 96, 0.5); }
+/* light on the leather : a bevel and a soft sheen from the top left */
+.q-sheen {
+  position: absolute; inset: 0; border-radius: 7px; pointer-events: none;
+  transform: translateZ(calc(var(--zf) + 0.5px));
+  background: linear-gradient(112deg, rgba(255, 240, 210, 0.22) 0%, rgba(255, 240, 210, 0.05) 28%, transparent 46%, transparent 62%, rgba(0, 0, 0, 0.3) 100%);
+  box-shadow: inset 2px 2px 2px rgba(255, 232, 190, 0.35), inset -3px -4px 7px rgba(0, 0, 0, 0.45);
+}
+/* the crystal on the cover breathes */
+@keyframes q-crystal {
+  0%, 100% { opacity: 0.1; transform: translateZ(calc(var(--zf) + 1px)) translate(-50%, -50%) scale(0.55); }
+  45% { opacity: 1; transform: translateZ(calc(var(--zf) + 1px)) translate(-50%, -50%) scale(1.2); }
+}
+.q-pulse {
+  position: absolute; left: 53.8%; top: 30.8%; width: 40%; aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, rgba(225, 248, 255, 0.9) 0%, rgba(120, 215, 255, 0.5) 20%, rgba(79, 195, 247, 0.16) 46%, rgba(79, 195, 247, 0) 68%);
+  pointer-events: none; /* no blend mode here : it would flatten the book's 3D faces */
+  transform: translateZ(calc(var(--zf) + 1px)) translate(-50%, -50%) scale(0.55); opacity: 0.1;
+  animation: q-crystal 2.8s ease-in-out infinite;
+}
 </style>
 </head>
-<body>
+<body class="hub">
 <header class="hud-header">
   <div class="container">
     <span class="brand">Hokonoken</span>
-    <span class="hud-status">Not legal advice</span>
-    <nav class="hud-nav"><a href="#series">The series</a><a href="#about">Who writes this</a><a href="https://github.com/Hokonoken">github.com/Hokonoken</a></nav>
+    <span class="hud-status">Quest log</span>
+    <nav class="hud-nav"><a href="it/">Main quest</a><a href="https://hokonoken.github.io/eorzea-journal/">Side quest</a><a href="https://github.com/Hokonoken">github.com/Hokonoken</a></nav>
   </div>
 </header>
 
 <main class="container">
   <section class="hero">
-    <span class="protocol-tag">Hokonoken · reading notes</span>
+    <span class="protocol-tag">Hokonoken · pen name</span>
     <div class="hero-title-wrapper">
-      <h1>AI systems, the platforms under them, and the law around them</h1>
+      <h1>One <span class="mq">main quest</span>, one <span class="sq">side quest</span></h1>
     </div>
-    <p class="hero-lead">Notes written by an engineer who reads public code and public legal texts and writes down what they say, with the version, the commit and the date. Nothing here was run in production; every article says so and ends with its sources. Two series so far, twelve articles, each meant to be read in order.</p>
-    <div class="hero-meta"><span>Hokonoken</span><span>English</span><span>Independent work, views are the author's own</span><span>Not legal advice</span></div>
+    <p class="hero-lead">By day, an engineer reads public code and legal texts about AI systems and writes down what they say. After hours, an adventurer keeps a journal. Pick a door.</p>
+    <div class="hero-meta"><span>Hokonoken</span><span>Independent work, views are the author's own</span></div>
   </section>
 
   <section>
-    <h2 class="section-label" id="series">The series</h2>
+    <h2 class="section-label" id="quests">Quest log · choose a door</h2>
     <div class="series-grid">
-      <article class="series-card">
+      <article class="series-card quest door-main">
         <div>
-          <div class="card-top"><span class="series-id">Series 1</span><span class="duration-badge">6 parts · 49 min</span></div>
+          <div class="card-top"><span class="series-id"><i class="qdot" aria-hidden="true"></i>Main quest</span><span class="duration-badge">2 series · 12 articles</span></div>
           <div class="card-body">
             <div class="card-text">
-          <h2>Agent stack blueprint</h2>
-          <p>An agent platform read layer by layer: the reference architecture of a platform vendor against the code, the same stack with no platform vendor, what the regulations ask of each layer, action governance with an open toolkit, what gets recorded, and how a model is rolled out blue/green without breaking any of it. September 2026.</p>
+          <h2>AI systems, the platforms under them, and the law around them</h2>
+          <p>Reading notes by an engineer, with the version, the commit and the date. Nothing was run in production.</p>
+          <dl class="qsheet"><div><dt>Objective</dt><dd>Read the code and the law, write down what they say</dd></div><div><dt>Progress</dt><dd>Two series, twelve parts</dd></div><div><dt>Reward</dt><dd>A map to test against your own systems</dd></div></dl>
+          <p class="fine">English · not legal advice</p>
             </div>
           <div class="card-diagram">
             <svg viewBox="0 0 440 284" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
               <path class="frame" d="M14 26V14H26M414 14H426V26M426 258V270H414M26 270H14V258"/>
               <path class="mark" d="M35 36H45M40 31V41"/><path class="mark" d="M399 36H409M404 31V41"/><path class="mark" d="M35 250H45M40 245V255"/><path class="mark" d="M399 250H409M404 245V255"/>
-              <path class="dim" d="M34 70V202M30 76L34 70L38 76M30 196L34 202L38 196M30 76H38M30 96H38M30 116H38M30 136H38M30 156H38M30 176H38M30 196H38"/>
-              <line class="axis" x1="180" y1="16" x2="180" y2="262"/>
-              <g class="slab s1">
-                <path class="side" d="M68,196 L180,238 L180,247 L68,205 Z"/>
-                <path class="side" d="M180,238 L292,196 L292,205 L180,247 Z"/>
-                <path class="face" d="M180,154 L292,196 L180,238 L68,196 Z"/>
-                <text x="180" y="199" text-anchor="middle">PLATFORM · HARDWARE</text>
-                <path class="lead" d="M250 212 L300 192 H318"/><circle class="pin" cx="250" cy="212" r="2.2"/><text class="call" x="324" y="195">BLUE/GREEN ROLLOUT</text>
-              </g>
-              <g class="slab s2">
-                <path class="side" d="M68,136 L180,178 L180,187 L68,145 Z"/>
-                <path class="side" d="M180,178 L292,136 L292,145 L180,187 Z"/>
-                <path class="face" d="M180,94 L292,136 L180,178 L68,136 Z"/>
-                <text x="180" y="139" text-anchor="middle">TWO EXITS · TOOLS, INFERENCE</text>
-                <path class="lead" d="M262 147 H318"/><circle class="pin" cx="262" cy="147" r="2.2"/><text class="call" x="324" y="150">FOUR RECORDS</text>
-              </g>
-              <g class="slab s3">
-                <path class="side" d="M68,76 L180,118 L180,127 L68,85 Z"/>
-                <path class="side" d="M180,118 L292,76 L292,85 L180,127 Z"/>
-                <path class="face" d="M180,34 L292,76 L180,118 L68,76 Z"/>
-                <text x="180" y="79" text-anchor="middle">AGENTS · TWO PATTERNS</text>
-                <path class="lead" d="M250 92 L300 108 H318"/><circle class="pin" cx="250" cy="92" r="2.2"/><text class="call" x="324" y="111">POLICY PER ACTION</text>
-              </g>
-              <path class="pins" d="M172 30V18M180 26V10M188 30V20"/>
-              <text class="cap" x="220" y="278" text-anchor="middle">READ LAYER BY LAYER</text>
+              <g class="q-src"><rect x="34" y="62" width="132" height="46" rx="3"/><text x="46" y="82">PUBLIC CODE</text><text class="sub" x="46" y="96">version · commit</text></g>
+              <g class="q-src"><rect x="34" y="176" width="132" height="46" rx="3"/><text x="46" y="196">LEGAL TEXTS</text><text class="sub" x="46" y="210">article · date</text></g>
+              <path class="q-way" d="M166 85C206 85 198 142 232 142"/>
+              <path class="q-way" d="M166 199C206 199 198 142 232 142"/>
+              <g class="node"><circle cx="238" cy="142" r="5"/><text class="call" x="238" y="128" text-anchor="middle">READ</text></g>
+              <path class="q-way" d="M244 142H276"/>
+              <g class="q-out"><rect x="278" y="116" width="130" height="52" rx="3"/><text x="290" y="138">READING NOTES</text><text class="sub" x="290" y="153">2 series · 12 parts</text></g>
+              <text class="cap" x="220" y="262" text-anchor="middle">READ, NOT RUN</text>
             </svg>
           </div>
           </div>
         </div>
-        <div class="card-footer"><a class="btn-cyber" href="https://hokonoken.github.io/agent-stack-blueprint/">Open</a></div>
+        <div class="card-footer"><a class="btn-cyber" href="it/">Enter <span aria-hidden="true">▸</span></a></div>
       </article>
-      <article class="series-card variant-violet">
+      <article class="series-card quest door-side">
         <div>
-          <div class="card-top"><span class="series-id">Series 2</span><span class="duration-badge">6 parts · 102 min</span></div>
+          <div class="card-top"><span class="series-id"><i class="qdot" aria-hidden="true"></i>Side quest</span><span class="duration-badge">Fan project</span></div>
           <div class="card-body">
             <div class="card-text">
-          <h2>Which AI for which job</h2>
-          <p>A map of eight AI families sorted by two questions, who decides and who acts, with a five-level autonomy scale and the worst action each family can take. One family per part, three organisations and nine generic jobs on each, the platform layer that carries the risk, and the article of law that applies. September 2026.</p>
+          <h2>Adventurer's Journal of Eorzea</h2>
+          <p>The story of Final Fantasy XIV so far, retold as the leather-bound journal of an adventurer, with pages that turn.</p>
+          <dl class="qsheet"><div><dt>Objective</dt><dd>Remember the whole story before the next chapter</dd></div><div><dt>Progress</dt><dd>Six books, a map, a cast of characters</dd></div><div><dt>Reward</dt><dd>None. It is a side quest.</dd></div></dl>
+          <p class="fine">French and English · unofficial, not affiliated with Square Enix</p>
             </div>
           <div class="card-diagram">
-            <svg viewBox="0 0 440 284" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-              <path class="frame" d="M14 26V14H26M414 14H426V26M426 258V270H414M26 270H14V258"/>
-              <path class="mark" d="M35 36H45M40 31V41"/><path class="mark" d="M399 36H409M404 31V41"/><path class="mark" d="M35 250H45M40 245V255"/><path class="mark" d="M399 250H409M404 245V255"/>
-              <path class="dim" d="M262 44H412M262 40V48M412 40V48"/>
-              <text class="call" x="337" y="36" text-anchor="middle">AUTONOMY SCALE · FIVE LEVELS</text>
-              <g class="source"><rect x="26" y="118" width="46" height="46" rx="4"/><circle cx="49" cy="141" r="10"/><circle class="core" cx="49" cy="141" r="4"/><text class="call" x="49" y="180" text-anchor="middle">A JOB</text></g>
-              <path class="trunk" d="M72 141H174"/>
-              <path class="route r1" d="M186 141C214 141 214 68 242 68H258"/>
-              <path class="route r2" d="M186 141H258"/>
-              <path class="route r3" d="M186 141C214 141 214 214 242 214H258"/>
-              <g class="node"><circle cx="118" cy="141" r="5"/><text class="call" x="118" y="128" text-anchor="middle">WHO DECIDES</text></g>
-              <g class="node"><circle cx="180" cy="141" r="5"/><text class="call" x="180" y="161" text-anchor="middle">WHO ACTS</text></g>
-              <g class="target t1"><rect x="262" y="51" width="150" height="34" rx="3"/><text x="272" y="66">PURSUING A GOAL</text><text class="sub" x="272" y="78">several agents</text></g>
-              <g class="target t2"><rect x="262" y="124" width="150" height="34" rx="3"/><text x="272" y="139">ACTING IN A PERIMETER</text><text class="sub" x="272" y="151">the agent with its tools</text></g>
-              <g class="target t3"><rect x="262" y="197" width="150" height="34" rx="3"/><text x="272" y="212">GENERATING, ANSWERING</text><text class="sub" x="272" y="224">the person reads</text></g>
-              <text class="cap" x="220" y="278" text-anchor="middle">EIGHT FAMILIES · TWO QUESTIONS</text>
-            </svg>
+            <span class="q-shotw"><i class="q-back" aria-hidden="true"></i><i class="q-e q-e2" aria-hidden="true"></i><i class="q-f q-f2" aria-hidden="true"></i><i class="q-e q-e1" aria-hidden="true"></i><i class="q-f q-f1" aria-hidden="true"></i><img class="q-shot" src="/eorzea-journal/img/journal-cover.webp" width="600" height="932" alt="The closed journal: a brown leather cover with gilt corners, a compass rose around a blue crystal, and a leather strap across it"><i class="q-sheen" aria-hidden="true"></i><i class="q-band" aria-hidden="true"></i><i class="q-pulse" aria-hidden="true"></i></span>
           </div>
           </div>
         </div>
-        <div class="card-footer"><a class="btn-cyber" href="https://hokonoken.github.io/which-ai-for-which-job/">Open</a></div>
+        <div class="card-footer"><a class="btn-cyber" href="https://hokonoken.github.io/eorzea-journal/">Open the journal <span aria-hidden="true">▸</span></a></div>
       </article>
-    </div>
-    <div class="protocol-callout">
-      <div class="protocol-callout-title">Read, not run.</div>
-      <p>Every article is a reading of public documents and public code at a stated date. Treat each one as a map to test against your own systems, with the people who own them, and tell the project or the authority concerned when something does not match. The first series describes the platform; the second says when a job needs which part of it. Start with either.</p>
     </div>
   </section>
 
   <section class="about-section" id="about">
     <div class="about-block">
       <h3>Who writes this</h3>
-      <p>Hokonoken is a pen name. The author works in the field and keeps this site separate from that work: no employer or client is named, products appear only as public code and documents read at a stated date, and nothing here represents the position of any organisation. Corrections are welcome as issues on the repository of the series concerned, under <a href="https://github.com/Hokonoken">github.com/Hokonoken</a>.</p>
+      <p>Hokonoken is a pen name. The author works in the field and keeps this site separate from that work: no employer or client is named, and nothing here represents the position of any organisation. The two quests share an author and nothing else.</p>
     </div>
     <div class="about-block">
-      <div class="repo-links"><a href="https://hokonoken.github.io/agent-stack-blueprint/">Agent stack blueprint</a><a href="https://hokonoken.github.io/which-ai-for-which-job/">Which AI for which job</a><a href="https://github.com/Hokonoken">github.com/Hokonoken</a></div>
+      <div class="repo-links"><a href="it/">Main quest</a><a href="https://hokonoken.github.io/eorzea-journal/">Side quest</a><a href="https://github.com/Hokonoken">github.com/Hokonoken</a></div>
     </div>
   </section>
 
-  <footer class="site-footer"><p>Independent work, not affiliated with any regulator, court, standards body, foundation or vendor named. Product names belong to their owners. Views are the author's own and do not represent the position of their employer. Text and diagrams: <a href="LICENSE.md">CC BY 4.0</a>; quoted code and documents stay under their own licences.</p></footer>
+  <footer class="site-footer"><p>Independent work. Views are the author's own and do not represent the position of their employer. Main quest, text and diagrams: <a href="LICENSE.md">CC BY 4.0</a>. The side quest is an unofficial fan project; Final Fantasy XIV and its names belong to Square Enix.</p></footer>
 </main>
 </body>
 </html>
